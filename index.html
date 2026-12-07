@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SakuraDiamonds</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100d1c;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+ padding:20px;
+}
+h1{color:#f18bc4}
+.card{
+ background:#21192f;padding:18px;
+ border-radius:16px;margin:12px 0;
+ border:1px solid #70456f;
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{
+ background:#d94d9e;color:white;border:0;
+ padding:14px;border-radius:12px;
+ font-size:16px;font-weight:bold;width:100%;
+}
+button:active{opacity:.7}
+input{
+ width:100%;padding:14px;margin:8px 0;
+ border-radius:10px;border:1px solid #80567f;
+ background:#160f24;color:white;font-size:16px;
+}
+.small{color:#cbb9d0;font-size:13px}
+#page2{display:none}
+.selected{background:#8d367d;border:2px solid white}
+a{color:#ff9bd0}
+</style>
+</head>
+<body>
+<h1>🌸 SakuraDiamonds</h1>
+<p class="small">FREE FIRE DIAMONDS</p>
+
+<section id="page1">
+ <div class="card">
+  <h3>اختار عدد الجواهر 💎</h3>
+  <div class="grid" id="packages">
+   <button onclick="choose(100,this)">100 💎</button>
+   <button onclick="choose(200,this)">200 💎</button>
+   <button onclick="choose(350,this)">350 💎</button>
+   <button onclick="choose(550,this)">550 💎</button>
+   <button onclick="choose(1000,this)">1000 💎</button>
+   <button onclick="choose(5050,this)">5050 💎</button>
+  </div>
+ </div>
+ <button onclick="next()">التالي ←</button>
+</section>
+
+<section id="page2">
+ <div class="card">
+  <h3>معلومات اللاعب</h3>
+  <input id="player" placeholder="Player ID">
+  <input id="gameName" placeholder="اسم اللاعب في اللعبة">
+  <input id="contact" placeholder="البريد الإلكتروني أو رقم الهاتف (اختياري)">
+ </div>
+ <div class="card">
+  <h3>تابعنا على Instagram 🌸</h3>
+  <p>باش تكمل المهمة، تابع صفحتنا:</p>
+  <a href="https://www.instagram.com/goat.63450909?dmpr=cjczbzd5bTM4dDN2" target="_blank">زيارة Instagram</a>
+ </div>
+ <button onclick="sendOrder()">إرسال الطلب</button>
+ <p class="small" id="status"></p>
+ <button onclick="back()" style="background:#51415f">رجوع</button>
+</section>
+
+<script>
+let diamonds=0;
+function choose(n,btn){
+ diamonds=n;
+ document.querySelectorAll('#packages button')
+ .forEach(b=>b.classList.remove('selected'));
+ btn.classList.add('selected');
+}
+function next(){
+ if(!diamonds){alert('اختار باقة الجواهر أولا');return;}
+ document.getElementById('page1').style.display='none';
+ document.getElementById('page2').style.display='block';
+}
+function back(){
+ document.getElementById('page2').style.display='none';
+ document.getElementById('page1').style.display='block';
+}
+function sendOrder(){
+ let id=document.getElementById('player').value.trim();
+ let name=document.getElementById('gameName').value.trim();
+ if(!id||!name){alert('عمر Player ID واسم اللاعب');return;}
+ document.getElementById('status').innerText=
+ 'تم تسجيل طلبك بنجاح. انتظر التحقق من الشحن.';
+}
+</script>
+</body>
+</html>
